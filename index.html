@@ -1,282 +1,225 @@
 
+ 
+ 
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Chaos Button 3.0 😂</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samosa Hunter 😂</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;padding:20px 14px;
- font-family:Arial,sans-serif;color:white;
- text-align:center;min-height:100vh;
- background:linear-gradient(-45deg,#18002e,#5900a8,#ed2998,#26005b);
- background-size:400% 400%;
- animation:bg 10s ease infinite;
- transition:.3s;
+  margin:0;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(135deg,#241047,#702b69,#e76f51);
+  min-height:100vh;
+  padding:18px 12px;
 }
-@keyframes bg{
- 0%{background-position:0% 50%}
- 50%{background-position:100% 50%}
- 100%{background-position:0% 50%}
+h1{font-size:clamp(30px,8vw,48px);margin:12px 0}
+p{font-size:16px}
+.stats{
+  display:flex;justify-content:center;gap:12px;
+  flex-wrap:wrap;margin:18px auto;
 }
-body.light{
- background:linear-gradient(135deg,#fff0f8,#d9c5ff,#ffc7e8);
- color:#35004c;
+.stat{
+  background:#ffffff22;padding:12px 18px;
+  border-radius:14px;font-weight:bold;
 }
-.container{max-width:550px;margin:auto}
-h1{font-size:32px}
-.card{
- background:#ffffff20;
- border:1px solid #ffffff55;
- border-radius:22px;padding:20px 12px;
- margin:17px 0;backdrop-filter:blur(10px);
+#game{
+  position:relative;overflow:hidden;
+  width:min(100%,520px);height:430px;
+  margin:15px auto;background:#fff3d6;
+  border:5px solid #ffbd59;border-radius:22px;
+  touch-action:manipulation;
+}
+#game:before{
+  content:"🥳 CATCH THE SAMOSAS!";
+  position:absolute;top:12px;left:0;right:0;
+  color:#713b19;font-weight:bold;font-size:16px;
+}
+.item{
+  position:absolute;top:-55px;
+  font-size:38px;cursor:pointer;
+  user-select:none;touch-action:manipulation;
+  filter:drop-shadow(1px 3px 2px #777);
 }
 button{
- border:0;border-radius:30px;
- padding:13px 17px;margin:6px;
- background:#ffe45c;color:#310052;
- font-weight:bold;font-size:14px;
- cursor:pointer;
+  border:0;border-radius:30px;padding:14px 28px;
+  background:#ffbd35;color:#42220b;
+  font-size:18px;font-weight:bold;cursor:pointer;
+  margin:8px;
 }
-button:active{transform:scale(.94)}
-.result{
- font-size:18px;font-weight:bold;
- min-height:45px;margin-top:15px;
- line-height:1.5;
+button:active{transform:scale(.96)}
+#message{
+  position:absolute;inset:0;display:flex;
+  flex-direction:column;align-items:center;
+  justify-content:center;background:#241047dd;
+  padding:20px;z-index:5;
 }
-.top{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.top button{background:#fff;color:#41005c}
-.score{font-size:19px;font-weight:bold}
-footer{padding:25px;font-size:13px}
-.confetti{
- position:fixed;top:-20px;
- width:10px;height:15px;
- pointer-events:none;
- animation:fall 2.5s linear forwards;
- z-index:99;
-}
-@keyframes fall{
- to{transform:translateY(110vh) rotate(720deg);opacity:0}
-}
+#message h2{font-size:30px;margin:8px}
+#message p{line-height:1.5}
+.small{font-size:13px;opacity:.85}
 </style>
 </head>
 <body>
-<div class="container">
 
-<h1>😂 THE CHAOS BUTTON</h1>
-<p id="tagline">Life is serious. This website isn't! 🤪</p>
+<h1>🥟 SAMOSA HUNTER</h1>
+<p>Catch samosas. Avoid silly objects. Become a legend! 😂</p>
 
-<div class="top">
-<button onclick="toggleLanguage()" id="lang">🇮🇳 తెలుగు</button>
-<button onclick="toggleTheme()">🌙 Theme</button>
-<button onclick="share()">📤 Share</button>
+<div class="stats">
+  <div class="stat">⭐ Score: <span id="score">0</span></div>
+  <div class="stat">⏱️ Time: <span id="time">30</span>s</div>
+  <div class="stat">🏆 Best: <span id="best">0</span></div>
 </div>
 
-<div class="card">
-<div class="score">🏆 Fun Points: <span id="score">0</span></div>
-<p id="scoreText">Collect points by exploring!</p>
+<div id="game">
+  <div id="message">
+    <h2>🥟 Ready?</h2>
+    <p>Tap the falling samosas to score points!<br>
+    Avoid socks and books!</p>
+    <button id="start">START GAME 🚀</button>
+  </div>
 </div>
 
-<div class="card">
-<h2 id="h1">🎲 Random Surprise</h2>
-<button onclick="randomFun()" id="b1">PRESS ME 😂</button>
-<div class="result" id="r1">Your surprise is waiting... 👀</div>
-</div>
-
-<div class="card">
-<h2 id="h2">🎭 Mood Detector</h2>
-<p id="moodQ">How are you feeling today?</p>
-<button onclick="mood('happy')">😎 Happy</button>
-<button onclick="mood('sad')">🥲 Sad</button>
-<button onclick="mood('sleepy')">😴 Sleepy</button>
-<button onclick="mood('angry')">😡 Angry</button>
-<div class="result" id="r2"></div>
-</div>
-
-<div class="card">
-<h2 id="h3">🔮 Future Predictor</h2>
-<button onclick="future()" id="b3">Reveal My Future ✨</button>
-<div class="result" id="r3"></div>
-</div>
-
-<div class="card">
-<h2 id="h4">💬 Excuse Generator</h2>
-<button onclick="excuse()" id="b4">Generate Excuse 🤣</button>
-<div class="result" id="r4"></div>
-</div>
-
-<div class="card">
-<h2 id="h5">🧠 Useless Knowledge</h2>
-<button onclick="fact()" id="b5">Tell Me Something 🤓</button>
-<div class="result" id="r5"></div>
-</div>
-
-<div class="card">
-<h2>🎉 Bonus Challenge</h2>
-<p id="challenge">Can you collect 10 fun points?</p>
-<button onclick="randomFun()">Accept Challenge 🚀</button>
-</div>
-
-<footer>
-Made with 😂 and zero seriousness!
-<br><br>© 2026 THE CHAOS BUTTON
-</footer>
-</div>
+<p id="result">Your samosa adventure starts here!</p>
+<p class="small">Made with ❤️ and lots of samosas</p>
 
 <script>
-let score=0;
-let telugu=false;
+const game = document.getElementById("game");
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+const bestText = document.getElementById("best");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
 
-function pick(a){
- return a[Math.floor(Math.random()*a.length)];
+let score = 0;
+let time = 30;
+let playing = false;
+let spawnTimer;
+let clockTimer;
+let animation;
+let best = Number(localStorage.getItem("samosaBest") || 0);
+
+bestText.textContent = best;
+
+const objects = ["🥟","🥟","🥟","🥟","🧦","📚","⏰"];
+
+function updateScore(){
+  scoreText.textContent = score;
 }
 
-function points(){
- score++;
- document.getElementById("score").innerText=score;
- if(score===10){
-  document.getElementById("challenge").innerText=
-  "🏆 CHAOS MASTER! You collected 10 points!";
-  celebrate();
- }
-}
+function spawnItem(){
+  if(!playing) return;
 
-function sound(){
- try{
-  let c=new (window.AudioContext||window.webkitAudioContext)();
-  let o=c.createOscillator(),g=c.createGain();
-  o.connect(g);g.connect(c.destination);
-  o.frequency.value=550;
-  g.gain.value=.08;
-  o.start();o.stop(c.currentTime+.12);
- }catch(e){}
-}
+  const item = document.createElement("div");
+  item.className = "item";
 
-function randomFun(){
- points();sound();celebrate();
- document.getElementById("r1").innerText=pick([
- "😂 Your brain is on vacation!",
- "🤖 Error 404: Motivation not found!",
- "🍕 Your destiny says: Eat something!",
- "🤣 CEO of doing absolutely nothing!",
- "🦥 Even a sloth is faster than your internet!",
- "🎉 Congratulations! You unlocked nonsense!",
- "👑 You are the king of laziness!",
- "📱 Your phone needs a vacation from you!"
- ]);
-}
+  const emoji = objects[Math.floor(Math.random()*objects.length)];
+  item.textContent = emoji;
+  item.dataset.good = emoji === "🥟" ? "yes" : "no";
 
-function mood(t){
- points();sound();
- let en={
- happy:"😎 Too much happiness! Share some!",
- sad:"🥲 Even WiFi disconnects sometimes. Stay strong!",
- sleepy:"😴 Your brain entered sleep mode!",
- angry:"😡 Don't fight with your charger!"
- };
- let te={
- happy:"😎 Full josh lo unnave! Konchem maaku kuda ivvu!",
- sad:"🥲 Parledhu! Smile cheyyi, everything will be okay!",
- sleepy:"😴 Nee brain sleep mode loki vellindhi!",
- angry:"😡 Cool avvu! Charger tho fight cheyyaku!"
- };
- document.getElementById("r2").innerText=(telugu?te:en)[t];
-}
+  const maxLeft = Math.max(0, game.clientWidth - 45);
+  item.style.left = Math.random()*maxLeft + "px";
 
-function future(){
- points();sound();
- document.getElementById("r3").innerText=pick([
- "🔮 Tomorrow you will wake up... and sleep again!",
- "🍕 Great things are coming. Probably food!",
- "😂 You will laugh at something silly!",
- "👑 Your future is bright. Charge your phone!",
- "🎉 Happiness is loading...",
- "🛌 Your bed will miss you tonight!"
- ]);
-}
+  game.appendChild(item);
 
-function excuse(){
- points();sound();
- document.getElementById("r4").innerText=pick([
- "😂 My WiFi and brain both disconnected!",
- "😴 I was in a meeting with my pillow!",
- "🤖 My brain is updating!",
- "📱 My phone ate my homework!",
- "🐢 Waiting for my motivation!",
- "🤣 Even Google couldn't find my energy!"
- ]);
-}
+  let top = -50;
+  const speed = 2 + Math.random()*2.5;
 
-function fact(){
- points();sound();
- document.getElementById("r5").innerText=pick([
- "🐙 Octopuses have three hearts!",
- "🦩 Flamingos can stand on one leg!",
- "🍌 Bananas are botanically berries!",
- "🦋 Butterflies taste using their feet!",
- "🐨 Koalas have fingerprints resembling human ones!"
- ]);
-}
+  function fall(){
+    if(!playing || !item.isConnected) return;
 
-function celebrate(){
- for(let i=0;i<35;i++){
-  let x=document.createElement("div");
-  x.className="confetti";
-  x.innerText=pick(["🎉","✨","🎊","💜","😂"]);
-  x.style.left=Math.random()*100+"vw";
-  x.style.animationDelay=Math.random()+"s";
-  document.body.appendChild(x);
-  setTimeout(()=>x.remove(),3500);
- }
-}
+    top += speed;
+    item.style.top = top + "px";
 
-function toggleTheme(){
- document.body.classList.toggle("light");
-}
-
-function toggleLanguage(){
- telugu=!telugu;
- document.getElementById("lang").innerText=
- telugu?"🇬🇧 English":"🇮🇳 తెలుగు";
-
- document.getElementById("tagline").innerText=telugu?
- "Life serious ga teesukoku! Konchem navvuko! 😂":
- "Life is serious. This website isn't! 🤪";
-
- document.getElementById("h1").innerText=telugu?"🎲 సరదా సర్ప్రైజ్":"🎲 Random Surprise";
- document.getElementById("h2").innerText=telugu?"🎭 మూడ్ డిటెక్టర్":"🎭 Mood Detector";
- document.getElementById("h3").innerText=telugu?"🔮 భవిష్యత్తు అంచనా":"🔮 Future Predictor";
- document.getElementById("h4").innerText=telugu?"💬 సాకుల జనరేటర్":"💬 Excuse Generator";
- document.getElementById("h5").innerText=telugu?"🧠 పనికిరాని జ్ఞానం":"🧠 Useless Knowledge";
-
- document.getElementById("b1").innerText=telugu?"నన్ను నొక్కు 😂":"PRESS ME 😂";
- document.getElementById("b3").innerText=telugu?"భవిష్యత్తు చూడు ✨":"Reveal My Future ✨";
- document.getElementById("b4").innerText=telugu?"సాకు చెప్పు 🤣":"Generate Excuse 🤣";
- document.getElementById("b5").innerText=telugu?"ఒక విషయం చెప్పు 🤓":"Tell Me Something 🤓";
- document.getElementById("moodQ").innerText=telugu?"ఈరోజు నీ మూడ్ ఎలా ఉంది?":"How are you feeling today?";
- document.getElementById("scoreText").innerText=telugu?"ఫన్ పాయింట్స్ సంపాదించు!":"Collect points by exploring!";
- document.getElementById("challenge").innerText=telugu?"10 ఫన్ పాయింట్స్ సంపాదించగలవా?":"Can you collect 10 fun points?";
-}
-
-async function share(){
- let data={
-  title:"The Chaos Button 😂",
-  text:"Come and have some fun!",
-  url:location.href
- };
- if(navigator.share){
-  try{await navigator.share(data)}catch(e){}
- }else{
-  try{
-   await navigator.clipboard.writeText(location.href);
-   alert("Website link copied!");
-  }catch(e){
-   prompt("Copy this website link:",location.href);
+    if(top > game.clientHeight){
+      item.remove();
+      if(item.dataset.good === "yes"){
+        score = Math.max(0,score-1);
+        updateScore();
+      }
+      return;
+    }
+    requestAnimationFrame(fall);
   }
- }
+
+  requestAnimationFrame(fall);
+
+  item.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    if(!playing) return;
+
+    if(item.dataset.good === "yes"){
+      score += 10;
+      result.textContent = "Yummy! +10 points 🥟";
+    }else{
+      score = Math.max(0,score-5);
+      result.textContent = "Oops! Wrong item! -5 points 😂";
+    }
+
+    updateScore();
+    item.remove();
+  });
 }
+
+function startGame(){
+  score = 0;
+  time = 30;
+  playing = true;
+
+  scoreText.textContent = score;
+  timeText.textContent = time;
+  result.textContent = "Catch as many as you can!";
+
+  game.querySelectorAll(".item").forEach(x=>x.remove());
+  message.style.display = "none";
+
+  clearInterval(spawnTimer);
+  clearInterval(clockTimer);
+
+  spawnTimer = setInterval(spawnItem,650);
+
+  clockTimer = setInterval(()=>{
+    time--;
+    timeText.textContent = time;
+
+    if(time <= 0) endGame();
+  },1000);
+}
+
+function endGame(){
+  playing = false;
+  clearInterval(spawnTimer);
+  clearInterval(clockTimer);
+
+  game.querySelectorAll(".item").forEach(x=>x.remove());
+
+  if(score > best){
+    best = score;
+    localStorage.setItem("samosaBest",best);
+    bestText.textContent = best;
+  }
+
+  let messageText = score >= 150 ? "SAMOSA SUPERSTAR! 👑" :
+                    score >= 70 ? "Awesome Hunter! 🔥" :
+                    "Nice try! Practice makes perfect 😂";
+
+  message.innerHTML = `
+    <h2>⏰ Game Over!</h2>
+    <p>${messageText}</p>
+    <p>Your Score: <b>${score}</b></p>
+    <button id="again">PLAY AGAIN 🔄</button>
+  `;
+
+  message.style.display = "flex";
+  document.getElementById("again").addEventListener("click",startGame);
+}
+
+document.getElementById("start").addEventListener("click",startGame);
 </script>
 </body>
 </html>
