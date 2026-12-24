@@ -1,81 +1,197 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Chaos Button 😂</title>
+
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#16002e,#3b0872,#ff4d9d);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
+ margin:0;
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+ background:linear-gradient(-45deg,#18002e,#5900a8,#ed2998,#26005b);
+ background-size:400% 400%;
+ animation:bg 10s ease infinite;
 }
 
-.container { max-width: 500px; }
+@keyframes bg {
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
 
-h1 { font-size: 38px; }
+.container {
+ max-width:550px;
+ margin:30px auto;
+}
 
-p { font-size: 18px; }
+h1 {font-size:34px;}
+.subtitle {color:#eee;font-size:15px;}
+
+.card {
+ background:#ffffff20;
+ border:1px solid #ffffff45;
+ border-radius:22px;
+ padding:22px 15px;
+ margin:20px 0;
+ backdrop-filter:blur(10px);
+}
 
 button {
-  border: none;
-  padding: 17px 30px;
-  border-radius: 40px;
-  background: #ffe45c;
-  color: #29004b;
-  font-size: 19px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 20px;
+ border:0;
+ border-radius:30px;
+ padding:14px 20px;
+ margin:7px;
+ background:#ffe45c;
+ color:#310052;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-button:active { transform: scale(.94); }
+button:active {transform:scale(.94);}
 
-#result {
-  margin-top: 30px;
-  font-size: 23px;
-  font-weight: bold;
-  min-height: 90px;
+button:hover {background:white;}
+
+.result {
+ font-size:20px;
+ font-weight:bold;
+ min-height:65px;
+ margin-top:20px;
+ line-height:1.5;
 }
+
+.small {font-size:12px;color:#eee;}
+footer {margin-top:35px;font-size:13px;}
 </style>
 </head>
+
 <body>
 
 <div class="container">
-  <h1>😂 THE CHAOS BUTTON</h1>
-  <p>Welcome to the world of unlimited nonsense!</p>
-  <p>Are you bored? Let's fix that.</p>
 
-  <button onclick="surprise()">PRESS ME 🤪</button>
+<h1>😂 THE CHAOS BUTTON</h1>
+<p class="subtitle">Life is serious. This website isn't! 🤪</p>
 
-  <div id="result">Your surprise is waiting... 👀</div>
+<div class="card">
+<h2>🎲 Random Surprise</h2>
+<p>Ready for some nonsense?</p>
+<button onclick="randomFun()">PRESS ME 😂</button>
+<div class="result" id="randomResult">
+Your surprise is waiting... 👀
+</div>
+</div>
+
+<div class="card">
+<h2>🎭 Mood Detector</h2>
+<p>How are you feeling today?</p>
+
+<button onclick="mood('happy')">😎 Happy</button>
+<button onclick="mood('sad')">🥲 Sad</button>
+<button onclick="mood('sleepy')">😴 Sleepy</button>
+<button onclick="mood('angry')">😡 Angry</button>
+
+<div class="result" id="moodResult"></div>
+</div>
+
+<div class="card">
+<h2>🔮 Future Predictor</h2>
+<p>Want to know your future?</p>
+<button onclick="future()">Reveal My Future ✨</button>
+<div class="result" id="futureResult"></div>
+</div>
+
+<div class="card">
+<h2>💬 Excuse Generator</h2>
+<p>Need a funny excuse?</p>
+<button onclick="excuse()">Generate Excuse 🤣</button>
+<div class="result" id="excuseResult"></div>
+</div>
+
+<div class="card">
+<h2>🧠 Useless Knowledge</h2>
+<p>Learn something completely unnecessary!</p>
+<button onclick="fact()">Tell Me Something 🤓</button>
+<div class="result" id="factResult"></div>
+</div>
+
+<footer>
+Made with 😂 and zero seriousness!
+<br><br>
+© 2026 THE CHAOS BUTTON
+</footer>
+
 </div>
 
 <script>
-const surprises = [
-  "😂 Your brain has stopped responding!",
-  "🤖 Error 404: Motivation not found!",
-  "🍕 Your future says: Eat something!",
-  "🤣 You are officially today's comedy star!",
-  "🦥 Even a sloth is faster than your internet!",
-  "🔮 Tomorrow you will become... more lazy!",
-  "🎉 Congratulations! You did absolutely nothing!",
-  "💃 Your hidden talent is wasting time!"
-];
 
-function surprise() {
-  let random = Math.floor(Math.random() * surprises.length);
-  document.getElementById("result").innerText = surprises[random];
+function pick(arr) {
+ return arr[Math.floor(Math.random()*arr.length)];
 }
+
+function randomFun() {
+ document.getElementById("randomResult").innerText=pick([
+ "😂 Your brain is currently on vacation!",
+ "🤖 Error 404: Motivation not found!",
+ "🍕 Your destiny says: Eat something!",
+ "🤣 You are today's official comedy star!",
+ "🦥 Even a sloth is faster than your internet!",
+ "🎉 Congratulations! You opened a useless website!",
+ "📱 Stop scrolling! Oh wait, you're on a website!",
+ "👑 You are the CEO of doing nothing!"
+ ]);
+}
+
+function mood(type) {
+ const messages={
+ happy:"😎 Too much happiness! Please share some with us!",
+ sad:"🥲 Don't worry. Even WiFi disconnects sometimes!",
+ sleepy:"😴 Your brain has officially entered sleep mode!",
+ angry:"😡 Take a deep breath. Don't fight with the charger!"
+ };
+ document.getElementById("moodResult").innerText=messages[type];
+}
+
+function future() {
+ document.getElementById("futureResult").innerText=pick([
+ "🔮 Tomorrow you will wake up... and sleep again!",
+ "🍕 Great things are coming. Probably food!",
+ "😂 You will laugh at something very silly!",
+ "👑 Your future is bright. Charge your phone!",
+ "🎉 Unexpected happiness is loading...",
+ "🛌 Your bed will miss you tonight!"
+ ]);
+}
+
+function excuse() {
+ document.getElementById("excuseResult").innerText=pick([
+ "😂 Sorry! My WiFi and my brain both disconnected!",
+ "😴 I was busy attending a meeting with my pillow!",
+ "🤖 My brain is updating. Please try again later!",
+ "📱 My phone ate my homework!",
+ "🐢 I was waiting for my motivation to arrive!",
+ "🤣 Even Google couldn't find my energy today!"
+ ]);
+}
+
+function fact() {
+ document.getElementById("factResult").innerText=pick([
+ "🐙 Octopuses have three hearts!",
+ "🦩 Flamingos can stand on one leg!",
+ "🍌 Bananas are berries, botanically speaking!",
+ "🐝 Bees communicate through movements!",
+ "🦋 Butterflies taste using their feet!",
+ "🐨 Koalas have fingerprints that resemble human ones!"
+ ]);
+}
+
 </script>
 
 </body>
