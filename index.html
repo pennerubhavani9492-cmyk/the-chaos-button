@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Chaos Button 😂</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#16002e,#3b0872,#ff4d9d);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.container { max-width: 500px; }
+
+h1 { font-size: 38px; }
+
+p { font-size: 18px; }
+
+button {
+  border: none;
+  padding: 17px 30px;
+  border-radius: 40px;
+  background: #ffe45c;
+  color: #29004b;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:active { transform: scale(.94); }
+
+#result {
+  margin-top: 30px;
+  font-size: 23px;
+  font-weight: bold;
+  min-height: 90px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>😂 THE CHAOS BUTTON</h1>
+  <p>Welcome to the world of unlimited nonsense!</p>
+  <p>Are you bored? Let's fix that.</p>
+
+  <button onclick="surprise()">PRESS ME 🤪</button>
+
+  <div id="result">Your surprise is waiting... 👀</div>
+</div>
+
+<script>
+const surprises = [
+  "😂 Your brain has stopped responding!",
+  "🤖 Error 404: Motivation not found!",
+  "🍕 Your future says: Eat something!",
+  "🤣 You are officially today's comedy star!",
+  "🦥 Even a sloth is faster than your internet!",
+  "🔮 Tomorrow you will become... more lazy!",
+  "🎉 Congratulations! You did absolutely nothing!",
+  "💃 Your hidden talent is wasting time!"
+];
+
+function surprise() {
+  let random = Math.floor(Math.random() * surprises.length);
+  document.getElementById("result").innerText = surprises[random];
+}
+</script>
+
+</body>
+</html>
