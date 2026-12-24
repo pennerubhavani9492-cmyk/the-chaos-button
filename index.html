@@ -3,196 +3,280 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Chaos Button 😂</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chaos Button 3.0 😂</title>
 <style>
-* { box-sizing:border-box; }
-
-body {
- margin:0;
- min-height:100vh;
- font-family:Arial,sans-serif;
- color:white;
- text-align:center;
- padding:25px 15px;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px 14px;
+ font-family:Arial,sans-serif;color:white;
+ text-align:center;min-height:100vh;
  background:linear-gradient(-45deg,#18002e,#5900a8,#ed2998,#26005b);
  background-size:400% 400%;
  animation:bg 10s ease infinite;
+ transition:.3s;
 }
-
-@keyframes bg {
+@keyframes bg{
  0%{background-position:0% 50%}
  50%{background-position:100% 50%}
  100%{background-position:0% 50%}
 }
-
-.container {
- max-width:550px;
- margin:30px auto;
+body.light{
+ background:linear-gradient(135deg,#fff0f8,#d9c5ff,#ffc7e8);
+ color:#35004c;
 }
-
-h1 {font-size:34px;}
-.subtitle {color:#eee;font-size:15px;}
-
-.card {
+.container{max-width:550px;margin:auto}
+h1{font-size:32px}
+.card{
  background:#ffffff20;
- border:1px solid #ffffff45;
- border-radius:22px;
- padding:22px 15px;
- margin:20px 0;
- backdrop-filter:blur(10px);
+ border:1px solid #ffffff55;
+ border-radius:22px;padding:20px 12px;
+ margin:17px 0;backdrop-filter:blur(10px);
 }
-
-button {
- border:0;
- border-radius:30px;
- padding:14px 20px;
- margin:7px;
- background:#ffe45c;
- color:#310052;
- font-size:15px;
- font-weight:bold;
+button{
+ border:0;border-radius:30px;
+ padding:13px 17px;margin:6px;
+ background:#ffe45c;color:#310052;
+ font-weight:bold;font-size:14px;
  cursor:pointer;
 }
-
-button:active {transform:scale(.94);}
-
-button:hover {background:white;}
-
-.result {
- font-size:20px;
- font-weight:bold;
- min-height:65px;
- margin-top:20px;
+button:active{transform:scale(.94)}
+.result{
+ font-size:18px;font-weight:bold;
+ min-height:45px;margin-top:15px;
  line-height:1.5;
 }
-
-.small {font-size:12px;color:#eee;}
-footer {margin-top:35px;font-size:13px;}
+.top{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.top button{background:#fff;color:#41005c}
+.score{font-size:19px;font-weight:bold}
+footer{padding:25px;font-size:13px}
+.confetti{
+ position:fixed;top:-20px;
+ width:10px;height:15px;
+ pointer-events:none;
+ animation:fall 2.5s linear forwards;
+ z-index:99;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
 </style>
 </head>
-
 <body>
-
 <div class="container">
 
 <h1>😂 THE CHAOS BUTTON</h1>
-<p class="subtitle">Life is serious. This website isn't! 🤪</p>
+<p id="tagline">Life is serious. This website isn't! 🤪</p>
 
-<div class="card">
-<h2>🎲 Random Surprise</h2>
-<p>Ready for some nonsense?</p>
-<button onclick="randomFun()">PRESS ME 😂</button>
-<div class="result" id="randomResult">
-Your surprise is waiting... 👀
-</div>
+<div class="top">
+<button onclick="toggleLanguage()" id="lang">🇮🇳 తెలుగు</button>
+<button onclick="toggleTheme()">🌙 Theme</button>
+<button onclick="share()">📤 Share</button>
 </div>
 
 <div class="card">
-<h2>🎭 Mood Detector</h2>
-<p>How are you feeling today?</p>
+<div class="score">🏆 Fun Points: <span id="score">0</span></div>
+<p id="scoreText">Collect points by exploring!</p>
+</div>
 
+<div class="card">
+<h2 id="h1">🎲 Random Surprise</h2>
+<button onclick="randomFun()" id="b1">PRESS ME 😂</button>
+<div class="result" id="r1">Your surprise is waiting... 👀</div>
+</div>
+
+<div class="card">
+<h2 id="h2">🎭 Mood Detector</h2>
+<p id="moodQ">How are you feeling today?</p>
 <button onclick="mood('happy')">😎 Happy</button>
 <button onclick="mood('sad')">🥲 Sad</button>
 <button onclick="mood('sleepy')">😴 Sleepy</button>
 <button onclick="mood('angry')">😡 Angry</button>
-
-<div class="result" id="moodResult"></div>
+<div class="result" id="r2"></div>
 </div>
 
 <div class="card">
-<h2>🔮 Future Predictor</h2>
-<p>Want to know your future?</p>
-<button onclick="future()">Reveal My Future ✨</button>
-<div class="result" id="futureResult"></div>
+<h2 id="h3">🔮 Future Predictor</h2>
+<button onclick="future()" id="b3">Reveal My Future ✨</button>
+<div class="result" id="r3"></div>
 </div>
 
 <div class="card">
-<h2>💬 Excuse Generator</h2>
-<p>Need a funny excuse?</p>
-<button onclick="excuse()">Generate Excuse 🤣</button>
-<div class="result" id="excuseResult"></div>
+<h2 id="h4">💬 Excuse Generator</h2>
+<button onclick="excuse()" id="b4">Generate Excuse 🤣</button>
+<div class="result" id="r4"></div>
 </div>
 
 <div class="card">
-<h2>🧠 Useless Knowledge</h2>
-<p>Learn something completely unnecessary!</p>
-<button onclick="fact()">Tell Me Something 🤓</button>
-<div class="result" id="factResult"></div>
+<h2 id="h5">🧠 Useless Knowledge</h2>
+<button onclick="fact()" id="b5">Tell Me Something 🤓</button>
+<div class="result" id="r5"></div>
+</div>
+
+<div class="card">
+<h2>🎉 Bonus Challenge</h2>
+<p id="challenge">Can you collect 10 fun points?</p>
+<button onclick="randomFun()">Accept Challenge 🚀</button>
 </div>
 
 <footer>
 Made with 😂 and zero seriousness!
-<br><br>
-© 2026 THE CHAOS BUTTON
+<br><br>© 2026 THE CHAOS BUTTON
 </footer>
-
 </div>
 
 <script>
+let score=0;
+let telugu=false;
 
-function pick(arr) {
- return arr[Math.floor(Math.random()*arr.length)];
+function pick(a){
+ return a[Math.floor(Math.random()*a.length)];
 }
 
-function randomFun() {
- document.getElementById("randomResult").innerText=pick([
- "😂 Your brain is currently on vacation!",
+function points(){
+ score++;
+ document.getElementById("score").innerText=score;
+ if(score===10){
+  document.getElementById("challenge").innerText=
+  "🏆 CHAOS MASTER! You collected 10 points!";
+  celebrate();
+ }
+}
+
+function sound(){
+ try{
+  let c=new (window.AudioContext||window.webkitAudioContext)();
+  let o=c.createOscillator(),g=c.createGain();
+  o.connect(g);g.connect(c.destination);
+  o.frequency.value=550;
+  g.gain.value=.08;
+  o.start();o.stop(c.currentTime+.12);
+ }catch(e){}
+}
+
+function randomFun(){
+ points();sound();celebrate();
+ document.getElementById("r1").innerText=pick([
+ "😂 Your brain is on vacation!",
  "🤖 Error 404: Motivation not found!",
  "🍕 Your destiny says: Eat something!",
- "🤣 You are today's official comedy star!",
+ "🤣 CEO of doing absolutely nothing!",
  "🦥 Even a sloth is faster than your internet!",
- "🎉 Congratulations! You opened a useless website!",
- "📱 Stop scrolling! Oh wait, you're on a website!",
- "👑 You are the CEO of doing nothing!"
+ "🎉 Congratulations! You unlocked nonsense!",
+ "👑 You are the king of laziness!",
+ "📱 Your phone needs a vacation from you!"
  ]);
 }
 
-function mood(type) {
- const messages={
- happy:"😎 Too much happiness! Please share some with us!",
- sad:"🥲 Don't worry. Even WiFi disconnects sometimes!",
- sleepy:"😴 Your brain has officially entered sleep mode!",
- angry:"😡 Take a deep breath. Don't fight with the charger!"
+function mood(t){
+ points();sound();
+ let en={
+ happy:"😎 Too much happiness! Share some!",
+ sad:"🥲 Even WiFi disconnects sometimes. Stay strong!",
+ sleepy:"😴 Your brain entered sleep mode!",
+ angry:"😡 Don't fight with your charger!"
  };
- document.getElementById("moodResult").innerText=messages[type];
+ let te={
+ happy:"😎 Full josh lo unnave! Konchem maaku kuda ivvu!",
+ sad:"🥲 Parledhu! Smile cheyyi, everything will be okay!",
+ sleepy:"😴 Nee brain sleep mode loki vellindhi!",
+ angry:"😡 Cool avvu! Charger tho fight cheyyaku!"
+ };
+ document.getElementById("r2").innerText=(telugu?te:en)[t];
 }
 
-function future() {
- document.getElementById("futureResult").innerText=pick([
+function future(){
+ points();sound();
+ document.getElementById("r3").innerText=pick([
  "🔮 Tomorrow you will wake up... and sleep again!",
  "🍕 Great things are coming. Probably food!",
- "😂 You will laugh at something very silly!",
+ "😂 You will laugh at something silly!",
  "👑 Your future is bright. Charge your phone!",
- "🎉 Unexpected happiness is loading...",
+ "🎉 Happiness is loading...",
  "🛌 Your bed will miss you tonight!"
  ]);
 }
 
-function excuse() {
- document.getElementById("excuseResult").innerText=pick([
- "😂 Sorry! My WiFi and my brain both disconnected!",
- "😴 I was busy attending a meeting with my pillow!",
- "🤖 My brain is updating. Please try again later!",
+function excuse(){
+ points();sound();
+ document.getElementById("r4").innerText=pick([
+ "😂 My WiFi and brain both disconnected!",
+ "😴 I was in a meeting with my pillow!",
+ "🤖 My brain is updating!",
  "📱 My phone ate my homework!",
- "🐢 I was waiting for my motivation to arrive!",
- "🤣 Even Google couldn't find my energy today!"
+ "🐢 Waiting for my motivation!",
+ "🤣 Even Google couldn't find my energy!"
  ]);
 }
 
-function fact() {
- document.getElementById("factResult").innerText=pick([
+function fact(){
+ points();sound();
+ document.getElementById("r5").innerText=pick([
  "🐙 Octopuses have three hearts!",
  "🦩 Flamingos can stand on one leg!",
- "🍌 Bananas are berries, botanically speaking!",
- "🐝 Bees communicate through movements!",
+ "🍌 Bananas are botanically berries!",
  "🦋 Butterflies taste using their feet!",
- "🐨 Koalas have fingerprints that resemble human ones!"
+ "🐨 Koalas have fingerprints resembling human ones!"
  ]);
 }
 
-</script>
+function celebrate(){
+ for(let i=0;i<35;i++){
+  let x=document.createElement("div");
+  x.className="confetti";
+  x.innerText=pick(["🎉","✨","🎊","💜","😂"]);
+  x.style.left=Math.random()*100+"vw";
+  x.style.animationDelay=Math.random()+"s";
+  document.body.appendChild(x);
+  setTimeout(()=>x.remove(),3500);
+ }
+}
 
+function toggleTheme(){
+ document.body.classList.toggle("light");
+}
+
+function toggleLanguage(){
+ telugu=!telugu;
+ document.getElementById("lang").innerText=
+ telugu?"🇬🇧 English":"🇮🇳 తెలుగు";
+
+ document.getElementById("tagline").innerText=telugu?
+ "Life serious ga teesukoku! Konchem navvuko! 😂":
+ "Life is serious. This website isn't! 🤪";
+
+ document.getElementById("h1").innerText=telugu?"🎲 సరదా సర్ప్రైజ్":"🎲 Random Surprise";
+ document.getElementById("h2").innerText=telugu?"🎭 మూడ్ డిటెక్టర్":"🎭 Mood Detector";
+ document.getElementById("h3").innerText=telugu?"🔮 భవిష్యత్తు అంచనా":"🔮 Future Predictor";
+ document.getElementById("h4").innerText=telugu?"💬 సాకుల జనరేటర్":"💬 Excuse Generator";
+ document.getElementById("h5").innerText=telugu?"🧠 పనికిరాని జ్ఞానం":"🧠 Useless Knowledge";
+
+ document.getElementById("b1").innerText=telugu?"నన్ను నొక్కు 😂":"PRESS ME 😂";
+ document.getElementById("b3").innerText=telugu?"భవిష్యత్తు చూడు ✨":"Reveal My Future ✨";
+ document.getElementById("b4").innerText=telugu?"సాకు చెప్పు 🤣":"Generate Excuse 🤣";
+ document.getElementById("b5").innerText=telugu?"ఒక విషయం చెప్పు 🤓":"Tell Me Something 🤓";
+ document.getElementById("moodQ").innerText=telugu?"ఈరోజు నీ మూడ్ ఎలా ఉంది?":"How are you feeling today?";
+ document.getElementById("scoreText").innerText=telugu?"ఫన్ పాయింట్స్ సంపాదించు!":"Collect points by exploring!";
+ document.getElementById("challenge").innerText=telugu?"10 ఫన్ పాయింట్స్ సంపాదించగలవా?":"Can you collect 10 fun points?";
+}
+
+async function share(){
+ let data={
+  title:"The Chaos Button 😂",
+  text:"Come and have some fun!",
+  url:location.href
+ };
+ if(navigator.share){
+  try{await navigator.share(data)}catch(e){}
+ }else{
+  try{
+   await navigator.clipboard.writeText(location.href);
+   alert("Website link copied!");
+  }catch(e){
+   prompt("Copy this website link:",location.href);
+  }
+ }
+}
+</script>
 </body>
 </html>
