@@ -2,224 +2,350 @@
  
  
   
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Samosa Hunter 😂</title>
+<title>Glam Doll 3D 💗</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  text-align:center;
-  color:#fff;
-  background:linear-gradient(135deg,#241047,#702b69,#e76f51);
-  min-height:100vh;
-  padding:18px 12px;
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#ffe0f0,#e5d9ff,#d9f5ff);
+ color:#593b62;text-align:center;
 }
-h1{font-size:clamp(30px,8vw,48px);margin:12px 0}
-p{font-size:16px}
-.stats{
-  display:flex;justify-content:center;gap:12px;
-  flex-wrap:wrap;margin:18px auto;
+header{padding:15px 10px 5px}
+h1{margin:5px;font-size:30px}
+header p{margin:7px}
+#stage{
+ width:min(94%,600px);height:430px;margin:12px auto;
+ border-radius:25px;overflow:hidden;
+ background:linear-gradient(#d8c9ff,#ffe4ed);
+ box-shadow:0 8px 25px #8d6b9a44;
+ position:relative;touch-action:none;
 }
-.stat{
-  background:#ffffff22;padding:12px 18px;
-  border-radius:14px;font-weight:bold;
+canvas{display:block;width:100%;height:100%}
+#hint{
+ position:absolute;bottom:12px;left:0;right:0;
+ font-size:12px;color:#704b75;pointer-events:none;
 }
-#game{
-  position:relative;overflow:hidden;
-  width:min(100%,520px);height:430px;
-  margin:15px auto;background:#fff3d6;
-  border:5px solid #ffbd59;border-radius:22px;
-  touch-action:manipulation;
+.panel{
+ width:min(94%,600px);margin:12px auto 25px;
+ padding:17px;background:#ffffffc9;
+ border-radius:22px;box-shadow:0 5px 18px #9d78a333;
 }
-#game:before{
-  content:"🥳 CATCH THE SAMOSAS!";
-  position:absolute;top:12px;left:0;right:0;
-  color:#713b19;font-weight:bold;font-size:16px;
-}
-.item{
-  position:absolute;top:-55px;
-  font-size:38px;cursor:pointer;
-  user-select:none;touch-action:manipulation;
-  filter:drop-shadow(1px 3px 2px #777);
-}
+h3{margin:8px}
+.choices{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0 17px}
 button{
-  border:0;border-radius:30px;padding:14px 28px;
-  background:#ffbd35;color:#42220b;
-  font-size:18px;font-weight:bold;cursor:pointer;
-  margin:8px;
+ border:2px solid #f4c4df;background:white;
+ color:#75466e;padding:11px 14px;border-radius:15px;
+ font-weight:bold;font-size:14px;cursor:pointer;
 }
 button:active{transform:scale(.96)}
-#message{
-  position:absolute;inset:0;display:flex;
-  flex-direction:column;align-items:center;
-  justify-content:center;background:#241047dd;
-  padding:20px;z-index:5;
-}
-#message h2{font-size:30px;margin:8px}
-#message p{line-height:1.5}
-.small{font-size:13px;opacity:.85}
+button.selected{background:#f6b9dc;border-color:#b95d9d}
+#status{font-weight:bold;min-height:22px}
+footer{padding:10px;font-size:12px}
 </style>
 </head>
 <body>
 
-<h1>🥟 SAMOSA HUNTER</h1>
-<p>Catch samosas. Avoid silly objects. Become a legend! 😂</p>
+<header>
+<h1>💗 GLAM DOLL 3D</h1>
+<p>Your little world of fashion and magic ✨</p>
+</header>
 
-<div class="stats">
-  <div class="stat">⭐ Score: <span id="score">0</span></div>
-  <div class="stat">⏱️ Time: <span id="time">30</span>s</div>
-  <div class="stat">🏆 Best: <span id="best">0</span></div>
+<div id="stage">
+ <div id="hint">☝️ Drag to rotate your doll</div>
 </div>
 
-<div id="game">
-  <div id="message">
-    <h2>🥟 Ready?</h2>
-    <p>Tap the falling samosas to score points!<br>
-    Avoid socks and books!</p>
-    <button id="start">START GAME 🚀</button>
-  </div>
+<div class="panel">
+ <h3>👗 Choose Your Dress</h3>
+ <div class="choices" id="dresses">
+  <button class="selected" data-color="#ff65ae">Pink</button>
+  <button data-color="#8e70ee">Purple</button>
+  <button data-color="#62b9ed">Blue</button>
+  <button data-color="#f3a64e">Golden</button>
+  <button data-color="#70c99b">Mint</button>
+ </div>
+
+ <h3>💇 Hair Color</h3>
+ <div class="choices" id="hairs">
+  <button class="selected" data-color="#4b2630">Brown</button>
+  <button data-color="#17121c">Black</button>
+  <button data-color="#d69b48">Blonde</button>
+  <button data-color="#a34d8d">Rose</button>
+ </div>
+
+ <h3>👑 Accessories</h3>
+ <div class="choices" id="accessories">
+  <button class="selected" data-item="crown">Crown 👑</button>
+  <button data-item="bow">Bow 🎀</button>
+  <button data-item="none">None</button>
+ </div>
+
+ <h3>🌸 Studio Background</h3>
+ <div class="choices" id="backgrounds">
+  <button class="selected" data-color="#d8c9ff">Lavender</button>
+  <button data-color="#ffd8e9">Pink</button>
+  <button data-color="#c9ecff">Sky</button>
+ </div>
+
+ <p id="status">Your doll is ready! 💕</p>
 </div>
 
-<p id="result">Your samosa adventure starts here!</p>
-<p class="small">Made with ❤️ and lots of samosas</p>
+<footer>Made with love 💗 Glam Doll 3D Fashion Studio</footer>
 
-<script>
-const game = document.getElementById("game");
-const scoreText = document.getElementById("score");
-const timeText = document.getElementById("time");
-const bestText = document.getElementById("best");
-const message = document.getElementById("message");
-const result = document.getElementById("result");
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
 
-let score = 0;
-let time = 30;
-let playing = false;
-let spawnTimer;
-let clockTimer;
-let animation;
-let best = Number(localStorage.getItem("samosaBest") || 0);
+<script type="module">
+import * as THREE from "three";
 
-bestText.textContent = best;
+const stage=document.getElementById("stage");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#d8c9ff");
 
-const objects = ["🥟","🥟","🥟","🥟","🧦","📚","⏰"];
+const camera=new THREE.PerspectiveCamera(
+ 35,stage.clientWidth/stage.clientHeight,0.1,100
+);
+camera.position.set(0,1.8,8);
 
-function updateScore(){
-  scoreText.textContent = score;
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+renderer.setSize(stage.clientWidth,stage.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.2;
+stage.prepend(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0xb69bc9,2));
+
+const light=new THREE.DirectionalLight(0xffffff,3);
+light.position.set(-3,6,5);
+light.castShadow=true;
+scene.add(light);
+
+const doll=new THREE.Group();
+scene.add(doll);
+
+function material(color,roughness=.7){
+ return new THREE.MeshStandardMaterial({color,roughness});
 }
 
-function spawnItem(){
-  if(!playing) return;
+const skin=material("#f4c6a7");
+const hairMat=material("#4b2630");
+const dressMat=material("#ff65ae");
+const dark=material("#3c2633");
+const white=material("#ffffff");
+const pink=material("#ef8cae");
 
-  const item = document.createElement("div");
-  item.className = "item";
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+ const m=new THREE.Mesh(
+  new THREE.SphereGeometry(1,32,24),mat
+ );
+ m.position.set(x,y,z);
+ m.scale.set(sx,sy,sz);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
 
-  const emoji = objects[Math.floor(Math.random()*objects.length)];
-  item.textContent = emoji;
-  item.dataset.good = emoji === "🥟" ? "yes" : "no";
+function cylinder(parent,x,y,z,rt,rb,h,mat){
+ const m=new THREE.Mesh(
+  new THREE.CylinderGeometry(rt,rb,h,32),mat
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ parent.add(m);
+ return m;
+}
 
-  const maxLeft = Math.max(0, game.clientWidth - 45);
-  item.style.left = Math.random()*maxLeft + "px";
+// Body and neck
+cylinder(doll,0,0.45,0,.19,.25,.65,skin);
+sphere(doll,0,.02,0,.38,.45,.22,skin);
+cylinder(doll,0,.83,0,.11,.11,.25,skin);
 
-  game.appendChild(item);
+// Head
+sphere(doll,0,1.55,0,.57,.69,.48,skin);
 
-  let top = -50;
-  const speed = 2 + Math.random()*2.5;
+// Hair cap and long side locks
+sphere(doll,0,1.91,-.07,.59,.42,.48,hairMat);
+sphere(doll,-.48,1.49,-.03,.13,.58,.18,hairMat);
+sphere(doll,.48,1.49,-.03,.13,.58,.18,hairMat);
 
-  function fall(){
-    if(!playing || !item.isConnected) return;
+// Bangs
+sphere(doll,-.25,1.99,.29,.28,.18,.19,hairMat);
+sphere(doll,.12,2.02,.31,.30,.17,.18,hairMat);
 
-    top += speed;
-    item.style.top = top + "px";
+// Eyes
+sphere(doll,-.22,1.65,.414,.105,.14,.07,white);
+sphere(doll,.22,1.65,.414,.105,.14,.07,white);
+sphere(doll,-.22,1.65,.475,.052,.08,.035,dark);
+sphere(doll,.22,1.65,.475,.052,.08,.035,dark);
+sphere(doll,-.20,1.68,.5,.018,.025,.012,white);
+sphere(doll,.24,1.68,.5,.018,.025,.012,white);
 
-    if(top > game.clientHeight){
-      item.remove();
-      if(item.dataset.good === "yes"){
-        score = Math.max(0,score-1);
-        updateScore();
-      }
-      return;
-    }
-    requestAnimationFrame(fall);
-  }
+// Blush and smile
+sphere(doll,-.37,1.43,.39,.10,.055,.025,pink);
+sphere(doll,.37,1.43,.39,.10,.055,.025,pink);
 
-  requestAnimationFrame(fall);
+const smile=new THREE.Mesh(
+ new THREE.TorusGeometry(.10,.018,8,24,Math.PI),
+ dark
+);
+smile.position.set(0,1.39,.46);
+smile.rotation.z=Math.PI;
+doll.add(smile);
 
-  item.addEventListener("pointerdown",function(e){
-    e.preventDefault();
-    if(!playing) return;
+// Arms
+const leftArm=sphere(doll,-.48,.45,0,.13,.43,.14,skin);
+leftArm.rotation.z=-.28;
+const rightArm=sphere(doll,.48,.45,0,.13,.43,.14,skin);
+rightArm.rotation.z=.28;
 
-    if(item.dataset.good === "yes"){
-      score += 10;
-      result.textContent = "Yummy! +10 points 🥟";
-    }else{
-      score = Math.max(0,score-5);
-      result.textContent = "Oops! Wrong item! -5 points 😂";
-    }
+// Legs
+cylinder(doll,-.15,-.28,0,.105,.11,.65,skin);
+cylinder(doll,.15,-.28,0,.105,.11,.65,skin);
 
-    updateScore();
-    item.remove();
+// Shoes
+sphere(doll,-.15,-.64,.10,.17,.12,.25,material("#ffffff"));
+sphere(doll,.15,-.64,.10,.17,.12,.25,material("#ffffff"));
+
+// Dress
+const dress=cylinder(doll,0,.25,0,.20,.55,.75,dressMat);
+
+// Dress waist belt
+const belt=cylinder(doll,0,.48,.005,.24,.24,.09,material("#ffe6a6"));
+
+// Dress decoration
+for(let i=0;i<5;i++){
+ sphere(doll,(i-2)*.14,.10,.42,.035,.035,.025,material("#fff3b0"));
+}
+
+// Floor and platform
+const floor=new THREE.Mesh(
+ new THREE.CircleGeometry(2.2,64),
+ material("#f9e8ff")
+);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-.72;
+floor.receiveShadow=true;
+scene.add(floor);
+
+// Floating stars
+const stars=[];
+for(let i=0;i<12;i++){
+ const star=sphere(scene,
+  (Math.random()-.5)*5,
+  Math.random()*4-1,
+  -1.5,
+  .045,.045,.045,
+  material("#fff1a8")
+ );
+ stars.push(star);
+}
+
+// Crown
+const crown=new THREE.Group();
+for(let i=0;i<5;i++){
+ const x=(i-2)*.12;
+ sphere(crown,x,0,0,.055,.13,.055,material("#ffd45e"));
+}
+crown.position.set(0,2.37,.02);
+doll.add(crown);
+
+// Bow
+const bow=new THREE.Group();
+sphere(bow,-.12,0,0,.13,.10,.05,material("#ff69b4"));
+sphere(bow,.12,0,0,.13,.10,.05,material("#ff69b4"));
+sphere(bow,0,0,.04,.06,.06,.05,material("#ffe6a6"));
+bow.position.set(.42,2.03,.22);
+doll.add(bow);
+
+function setDress(color){
+ dress.material.color.set(color);
+ belt.material.color.set("#ffe6a6");
+ document.getElementById("status").textContent="New outfit unlocked! 👗";
+}
+
+function setHair(color){
+ hairMat.color.set(color);
+ document.getElementById("status").textContent="New hairstyle color! 💇";
+}
+
+function setAccessory(item){
+ crown.visible=item==="crown";
+ bow.visible=item==="bow";
+ document.getElementById("status").textContent="Accessory changed! ✨";
+}
+
+function setBackground(color){
+ scene.background=new THREE.Color(color);
+ floor.material.color.set(color).multiplyScalar(.8);
+ document.getElementById("status").textContent="New studio look! 🌸";
+}
+
+function choices(id,callback){
+ const parent=document.getElementById(id);
+ parent.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   parent.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+   btn.classList.add("selected");
+   callback(btn.dataset.color || btn.dataset.item);
   });
+ });
 }
 
-function startGame(){
-  score = 0;
-  time = 30;
-  playing = true;
+choices("dresses",setDress);
+choices("hairs",setHair);
+choices("accessories",setAccessory);
+choices("backgrounds",setBackground);
 
-  scoreText.textContent = score;
-  timeText.textContent = time;
-  result.textContent = "Catch as many as you can!";
+// Drag to rotate doll
+let dragging=false,lastX=0;
 
-  game.querySelectorAll(".item").forEach(x=>x.remove());
-  message.style.display = "none";
+stage.addEventListener("pointerdown",e=>{
+ dragging=true;lastX=e.clientX;
+ stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ doll.rotation.y+=(e.clientX-lastX)*.012;
+ lastX=e.clientX;
+});
+stage.addEventListener("pointerup",()=>dragging=false);
+stage.addEventListener("pointercancel",()=>dragging=false);
 
-  clearInterval(spawnTimer);
-  clearInterval(clockTimer);
-
-  spawnTimer = setInterval(spawnItem,650);
-
-  clockTimer = setInterval(()=>{
-    time--;
-    timeText.textContent = time;
-
-    if(time <= 0) endGame();
-  },1000);
+function animate(){
+ requestAnimationFrame(animate);
+ doll.position.y=Math.sin(Date.now()*.0015)*.035;
+ stars.forEach((s,i)=>{
+  s.position.y+=Math.sin(Date.now()*.001+i)*.0008;
+ });
+ renderer.render(scene,camera);
 }
+animate();
 
-function endGame(){
-  playing = false;
-  clearInterval(spawnTimer);
-  clearInterval(clockTimer);
-
-  game.querySelectorAll(".item").forEach(x=>x.remove());
-
-  if(score > best){
-    best = score;
-    localStorage.setItem("samosaBest",best);
-    bestText.textContent = best;
-  }
-
-  let messageText = score >= 150 ? "SAMOSA SUPERSTAR! 👑" :
-                    score >= 70 ? "Awesome Hunter! 🔥" :
-                    "Nice try! Practice makes perfect 😂";
-
-  message.innerHTML = `
-    <h2>⏰ Game Over!</h2>
-    <p>${messageText}</p>
-    <p>Your Score: <b>${score}</b></p>
-    <button id="again">PLAY AGAIN 🔄</button>
-  `;
-
-  message.style.display = "flex";
-  document.getElementById("again").addEventListener("click",startGame);
-}
-
-document.getElementById("start").addEventListener("click",startGame);
+window.addEventListener("resize",()=>{
+ const w=stage.clientWidth,h=stage.clientHeight;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h);
+});
 </script>
 </body>
 </html>
+
+
+
+  
+  
